@@ -1,0 +1,738 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>CK Flip Card — Interactive Demo</title>
+  <script type="module" src="../dist/ck-flip-card/ck-flip-card.esm.js"></script>
+    <style>
+      :root {
+        /* show the defaults used by the component and page */
+        --bg: #ffffff; /* card background */
+        --border-color: #d0d7de;
+        --border-radius: 10px;
+        --elevation: 0 4px 8px rgba(0,0,0,0.08);
+        --transition: 0.6s;
+        --header-height: 40px;
+        --page-bg: #f5f7fa; /* page background */
+        --page-text: #111; /* page text color */
+        --accent: #0d6efd; /* accent for focus/buttons */
+      }
+
+      html,body { height:100%; }
+      body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial; margin:0; background:var(--page-bg); color:var(--page-text); }
+      .wrap { max-width:1100px; margin:28px auto; padding:20px; }
+      header h1 { margin:0 0 8px; font-size:20px; }
+      header p { margin:0 0 18px; color:#333; }
+
+      .layout { display:grid; grid-template-columns: 320px 1fr; gap:20px; align-items:start; }
+
+  .panel { background:var(--bg); padding:16px; border-radius:12px; box-shadow:var(--elevation); }
+      .controls h3 { margin:0 0 8px; font-size:14px; }
+  .controls label { display:block; font-size:13px; margin:8px 0 4px; }
+      input[type="color"], input[type="number"], select { width:100%; padding:6px; box-sizing:border-box; }
+      .small { width:120px; display:inline-block; }
+
+      .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap:20px; }
+  .card-block { display:flex; flex-direction:column; gap:10px; align-items:flex-start; }
+      .actions { display:flex; gap:8px; flex-wrap:wrap; }
+  button { font:inherit; padding:6px 10px; border-radius:8px; border:1px solid var(--border-color); background:transparent; background-color:transparent; cursor:pointer; color:var(--page-text); }
+  button:focus { outline:2px solid var(--accent); outline-offset:2px; }
+
+      footer { margin-top:18px; font-size:13px; color:#555; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <h1>CK Flip Card — Interactive Demo</h1>
+        <p>Experiment with global CSS variables (plain names like <code>--border-radius</code>) and per-card overrides. Try orientation, auto-height, clickable mode, and the new conditional header borders feature.</p>
+      </header>
+
+      <div class="layout">
+        <aside class="panel controls">
+          <h3>Global tokens (applies to all components)</h3>
+          <div style="margin-bottom:10px">
+            <strong>Themes:</strong>
+            <div style="display:flex; gap:6px; margin-top:8px; flex-wrap:wrap">
+              <button type="button" data-theme="default">Default</button>
+              <button type="button" data-theme="dark">Dark</button>
+              <button type="button" data-theme="forest">Forest</button>
+              <button type="button" data-theme="sunset">Sunset</button>
+              
+            </div>
+          </div>
+          <label for="bg">Background</label>
+          <input id="bg" type="color" value="#ffffff">
+          <label for="border">Border color</label>
+          <input id="border" type="color" value="#d0d7de">
+          <label for="radius">Border radius (px)</label>
+          <input id="radius" type="number" value="10" min="0">
+          <label for="elevation">Shadow strength</label>
+          <select id="elevation">
+            <option value="0 2px 4px rgba(0,0,0,0.06)">Subtle</option>
+            <option value="0 4px 8px rgba(0,0,0,0.08)" selected>Default</option>
+            <option value="0 8px 20px rgba(0,0,0,0.12)">Strong</option>
+          </select>
+
+          <hr>
+          <h3>Per-card overrides</h3>
+          <p style="margin:0 0 8px; font-size:13px">Select a card, then set a per-card token.</p>
+          <label for="target">Target card</label>
+          <select id="target">
+            <option value="card-basic">Basic</option>
+            <option value="card-vertical">Vertical</option>
+            <option value="card-auto">Auto-height</option>
+          </select>
+          <label for="card-radius">Card border radius (px)</label>
+          <input id="card-radius" type="number" value="14" min="0">
+          <div style="margin-top:8px;">
+            <button id="apply-card">Apply to card</button>
+            <button id="reset-card">Reset</button>
+          </div>
+
+          <hr>
+          <h3>Shortcuts</h3>
+          <div class="actions">
+            <button id="reset-global">Reset globals</button>
+            <button id="equalize-all">Equalize auto-heights</button>
+          </div>
+        </aside>
+
+        <main>
+          <div class="grid">
+            <section class="panel card-block">
+              <h2 style="margin:0">Basic (Horizontal)</h2>
+              <ck-flip-card id="card-basic" clickable style="--width:280px;">
+                <span slot="front-title">Front Side</span>
+                <div slot="front">This is the front.<br/>Click or press Space / Enter.</div>
+                <span slot="back-title">Back Side</span>
+                <div slot="back">Back content with more details.</div>
+              </ck-flip-card>
+              <div class="actions">
+                <button data-action="toggle" data-target="card-basic">Toggle</button>
+                <button data-action="front" data-target="card-basic">Show front</button>
+                <button data-action="back" data-target="card-basic">Show back</button>
+              </div>
+            </section>
+
+            <section class="panel card-block">
+              <h2 style="margin:0">Custom Front Actions</h2>
+              <ck-flip-card id="card-front-actions" clickable style="--width:280px;">
+                <span slot="front-title">Custom Actions</span>
+                <div slot="front">This card uses the <code>front-actions</code> slot to provide a custom flip button.</div>
+                <span slot="back-title">Back Side</span>
+                <div slot="back">Back content here.</div>
+                <div slot="front-actions">
+                  <button id="custom-flip-btn" style="background:var(--accent);color:#fff;padding:4px 12px;border:none;border-radius:6px;cursor:pointer;">Flip (Custom)</button>
+                </div>
+              </ck-flip-card>
+              <div class="actions">
+                <button data-action="toggle" data-target="card-front-actions">Toggle</button>
+                <button data-action="front" data-target="card-front-actions">Show front</button>
+                <button data-action="back" data-target="card-front-actions">Show back</button>
+              </div>
+            </section>
+
+            <section class="panel card-block">
+              <h2 style="margin:0">Vertical Orientation</h2>
+              <ck-flip-card id="card-vertical" orientation="vertical" clickable style="--width:280px;">
+                <span slot="front-title">Front (Vertical)</span>
+                <div slot="front">Vertical flip axis example.</div>
+                <span slot="back-title">Back (Vertical)</span>
+                <div slot="back">More details here.</div>
+              </ck-flip-card>
+              <div class="actions">
+                <button data-action="toggle" data-target="card-vertical">Toggle</button>
+                <label style="display:inline-flex; align-items:center; gap:6px; margin-left:8px;"><input id="vert-clickable" type="checkbox" checked> clickable</label>
+              </div>
+            </section>
+
+            <section class="panel card-block">
+              <h2 style="margin:0">Auto Height Mode</h2>
+              <ck-flip-card id="card-auto" auto-height orientation="horizontal" clickable style="--width:280px;">
+                <span slot="front-title">Auto Front</span>
+                <div slot="front">
+                  Front defines height.<br/>Line 2<br/>Line 3<br/>Line 4<br/>Line 5<br/>Line 6
+                </div>
+                <span slot="back-title">Auto Back</span>
+                <div slot="back">Shorter back side.</div>
+              </ck-flip-card>
+              <div class="actions">
+                <button data-action="toggle" data-target="card-auto">Toggle</button>
+                <button id="auto-equalize">Equalize Now</button>
+              </div>
+            </section>
+
+            <section class="panel card-block">
+              <h2 style="margin:0">Rotation Speed Control</h2>
+              <ck-flip-card id="card-speed" rotation-speed="0.3s" clickable style="--width:280px;">
+                <span slot="front-title">Fast Flip</span>
+                <div slot="front">
+                  This card flips quickly (0.3s). Click to see the fast animation!
+                </div>
+                <span slot="back-title">Speed Test</span>
+                <div slot="back">Try changing the speed and flipping again.</div>
+              </ck-flip-card>
+              <div class="actions">
+                <button data-action="toggle" data-target="card-speed">Toggle</button>
+                <label>Speed: 
+                  <select id="speed-select">
+                    <option value="0.1s">Ultra Fast (0.1s)</option>
+                    <option value="0.3s" selected>Fast (0.3s)</option>
+                    <option value="0.6s">Normal (0.6s)</option>
+                    <option value="1.2s">Slow (1.2s)</option>
+                    <option value="2.0s">Very Slow (2.0s)</option>
+                  </select>
+                </label>
+              </div>
+            </section>
+
+            <section class="panel card-block">
+              <h2 style="margin:0">Custom Header Height</h2>
+              <ck-flip-card id="card-header-height" clickable style="--width:280px; --header-height:72px;">
+                <div slot="front-title" style="display:flex; flex-direction:column; justify-content:center; height:100%;">
+                  <strong style="font-size:16px; line-height:1.1;">Tall Header</strong>
+                  <span style="font-size:11px; color:#666;">(72px custom)</span>
+                </div>
+                <div slot="front">
+                  <p style="margin-top:0"><strong>Customized Height</strong></p>
+                  <p>The header height is overridden with <code>--header-height:72px</code>. The content region automatically adjusts using <code>calc(100% - var(--header-height))</code>.</p>
+                  <p>Try toggling to see the same height applied on the back.</p>
+                </div>
+                <div slot="back-title" style="display:flex; align-items:center; gap:6px;">
+                  <span style="width:10px; height:10px; background:var(--accent); border-radius:50%;"></span>
+                  <span>Tall Back Title</span>
+                </div>
+                <div slot="back">
+                  <p style="margin-top:0"><strong>Why a Taller Header?</strong></p>
+                  <ul style="font-size:13px; margin:8px 0 0; padding-left:18px;">
+                    <li>Space for subtitles</li>
+                    <li>Room for badges/icons</li>
+                    <li>Improved touch targets</li>
+                  </ul>
+                </div>
+              </ck-flip-card>
+              <div class="actions">
+                <button data-action="toggle" data-target="card-header-height">Toggle</button>
+                <button id="shrink-header">Shrink (48px)</button>
+                <button id="reset-header">Reset (72px)</button>
+              </div>
+            </section>
+
+            <section class="panel card-block">
+              <h2 style="margin:0">Grid Structure Preservation</h2>
+              <ck-flip-card id="card-placeholder" clickable style="--width:280px;">
+                <!-- No title slots initially - placeholder divs maintain grid structure -->
+                <div slot="front">
+                  <p><strong>Empty Title Placeholders</strong></p>
+                  <p>This card has no title content, but the grid layout is maintained by invisible placeholder divs.</p>
+                  <p>The actions area stays properly aligned even without titles.</p>
+                </div>
+                <div slot="back">
+                  <p><strong>Consistent Grid Layout</strong></p>
+                  <p>Placeholder divs ensure the grid structure remains stable when switching between titled and untitled states.</p>
+                  <p>This prevents layout shifts and maintains visual consistency.</p>
+                </div>
+              </ck-flip-card>
+              <div class="actions">
+                <button data-action="toggle" data-target="card-placeholder">Toggle</button>
+                <button id="inspect-placeholders">Inspect Placeholders</button>
+              </div>
+            </section>
+
+            <section class="panel card-block">
+              <h2 style="margin:0">Conditional Header Borders</h2>
+              <ck-flip-card id="card-conditional" clickable style="--width:280px;">
+                <!-- No title slots initially - headers will have no borders -->
+                <div slot="front">
+                  <p><strong>No Title = No Border</strong></p>
+                  <p>This card starts with empty title slots, so the headers have no bottom borders.</p>
+                  <p>Use the controls below to dynamically add/remove titles and see the borders appear/disappear.</p>
+                </div>
+                <div slot="back">
+                  <p><strong>Dynamic Border Management</strong></p>
+                  <p>The header borders are automatically managed based on whether the title slots have content.</p>
+                  <p>This creates a cleaner look when titles aren't needed.</p>
+                </div>
+              </ck-flip-card>
+              <div class="actions">
+                <button data-action="toggle" data-target="card-conditional">Toggle</button>
+                <button id="add-front-title">Add Front Title</button>
+                <button id="remove-front-title">Remove Front Title</button>
+                <button id="add-back-title">Add Back Title</button>
+                <button id="remove-back-title">Remove Back Title</button>
+              </div>
+            </section>
+
+            <section class="panel card-block">
+              <h2 style="margin:0">Independent Side Borders</h2>
+              <ck-flip-card id="card-independent" clickable style="--width:280px;">
+                <h3 slot="front-title">Front Has Title</h3>
+                <!-- Back title slot is empty -->
+                <div slot="front">
+                  <p><strong>Front Side Border</strong></p>
+                  <p>This side has a title, so it shows a header border.</p>
+                  <p>The back side has no title, so no border appears there.</p>
+                </div>
+                <div slot="back">
+                  <p><strong>Back Side - No Border</strong></p>
+                  <p>This side has no title content, so the header has no bottom border.</p>
+                  <p>Each side manages its border independently based on its own title slot content.</p>
+                </div>
+              </ck-flip-card>
+              <div class="actions">
+                <button data-action="toggle" data-target="card-independent">Toggle</button>
+                <button id="toggle-independent-back">Toggle Back Title</button>
+              </div>
+            </section>
+
+            <section class="panel card-block">
+              <h2 style="margin:0">CSS Grid Named Areas</h2>
+              <ck-flip-card id="card-grid" clickable style="--width:280px;">
+                <div slot="front-title">
+                  <h3 style="margin:0; color: var(--accent);">Grid Layout</h3>
+                </div>
+                <div slot="front">
+                  <p><strong>CSS Grid with Named Areas</strong></p>
+                  <p>The header uses CSS Grid with semantic named areas:</p>
+                  <ul style="font-size: 13px; margin: 8px 0;">
+                    <li><code>grid-area: title</code> - Auto-sized title area</li>
+                    <li><code>grid-area: actions</code> - Fixed 80px width</li>
+                  </ul>
+                  <p>This ensures consistent button spacing while allowing flexible title sizing.</p>
+                </div>
+                <div slot="back-title">
+                  <span style="display: flex; align-items: center; gap: 8px;">
+                    <span style="width: 12px; height: 12px; background: var(--accent); border-radius: 50%;"></span>
+                    <span>Consistent Spacing</span>
+                  </span>
+                </div>
+                <div slot="back">
+                  <p><strong>Fixed Actions Width</strong></p>
+                  <p>The actions area has a fixed 80px width for:</p>
+                  <ul style="font-size: 13px; margin: 8px 0;">
+                    <li>Consistent button alignment</li>
+                    <li>Predictable layout behavior</li>
+                    <li>Better visual rhythm</li>
+                    <li>Uniform spacing across cards</li>
+                  </ul>
+                </div>
+                <div slot="front-actions">
+                  <button style="background:var(--accent);color:#fff;padding:4px 8px;border:none;border-radius:4px;cursor:pointer;font-size:12px;">Custom</button>
+                </div>
+              </ck-flip-card>
+              <div class="actions">
+                <button data-action="toggle" data-target="card-grid">Toggle</button>
+                <button id="reverse-grid">Reverse Layout</button>
+                <button id="reset-grid">Reset Layout</button>
+              </div>
+            </section>
+
+            <section class="panel card-block">
+              <h2 style="margin:0">Consistent Button Spacing</h2>
+              <div style="display: flex; flex-direction: column; gap: 12px;">
+                <ck-flip-card clickable style="--width:280px;">
+                  <span slot="front-title">Short</span>
+                  <div slot="front">Title is short, but button area stays consistent.</div>
+                  <span slot="back-title">Back</span>
+                  <div slot="back">Actions area maintains 80px width.</div>
+                </ck-flip-card>
+                
+                <ck-flip-card clickable style="--width:280px;">
+                  <span slot="front-title">Very Long Title That Takes More Space</span>
+                  <div slot="front">Long title, but button area still 80px wide.</div>
+                  <span slot="back-title">Extended Back Title</span>
+                  <div slot="back">Consistent spacing regardless of title length.</div>
+                </ck-flip-card>
+              </div>
+              <div class="actions">
+                <p style="font-size: 13px; margin: 8px 0; color: #666;">
+                  Notice how the action buttons maintain consistent alignment and spacing despite different title lengths.
+                </p>
+              </div>
+            </section>
+
+            <section class="panel card-block">
+              <h2 style="margin:0">Complex Title Content</h2>
+              <ck-flip-card id="card-complex" clickable style="--width:280px;">
+                <div slot="front-title">
+                  <h3 style="margin:0; color: var(--accent);">Rich Title</h3>
+                  <small style="color: #666;">with subtitle</small>
+                </div>
+                <div slot="front">
+                  <p><strong>Complex Title Content</strong></p>
+                  <p>Title slots can contain any HTML content - headings, spans, icons, etc.</p>
+                  <p>As long as there's meaningful content, the border will appear.</p>
+                </div>
+                <div slot="back-title">
+                  <span style="display: flex; align-items: center; gap: 8px;">
+                    <span style="width: 12px; height: 12px; background: var(--accent); border-radius: 50%;"></span>
+                    <span>Status: Active</span>
+                  </span>
+                </div>
+                <div slot="back">
+                  <p><strong>Visual Elements</strong></p>
+                  <p>This title includes a status indicator dot and text.</p>
+                  <p>Any element content triggers the border, even empty elements.</p>
+                </div>
+              </ck-flip-card>
+              <div class="actions">
+                <button data-action="toggle" data-target="card-complex">Toggle</button>
+                <button id="simplify-titles">Simplify Titles</button>
+                <button id="restore-complex">Restore Complex</button>
+              </div>
+            </section>
+          </div>
+
+          <footer>
+            <p>Tip: change the colors and radius on the left to see the tokens applied across all ck-flip-card components. Use per-card overrides to customize a single instance.</p>
+            
+            <h3>New Features</h3>
+            
+            <h4>CSS Grid Named Areas with Fixed Actions Width</h4>
+            <p>Headers now use CSS Grid with semantic named areas and optimized spacing:</p>
+            <ul>
+              <li><strong>Named areas</strong> = <code>title</code> (auto) and <code>actions</code> (80px) grid areas</li>
+              <li><strong>Consistent spacing</strong> = Fixed actions width ensures uniform button alignment</li>
+              <li><strong>Flexible titles</strong> = Auto-sizing allows titles to take only needed space</li>
+              <li><strong>Grid preservation</strong> = Placeholder divs maintain layout when no title content</li>
+              <li><strong>Semantic structure</strong> = Better CSS targeting and customization</li>
+              <li><strong>Layout flexibility</strong> = Easy to reverse or customize arrangements</li>
+              <li><strong>Maintainable CSS</strong> = Clear, semantic selectors for styling</li>
+            </ul>
+            
+            <h4>Conditional Header Borders</h4>
+            <p>Header borders appear automatically only when title slots contain content:</p>
+            <ul>
+              <li><strong>Empty title slots</strong> = No header border (cleaner look)</li>
+              <li><strong>Content in title slots</strong> = Header border appears</li>
+              <li><strong>Independent behavior</strong> = Front and back sides manage borders separately</li>
+              <li><strong>Dynamic updates</strong> = Borders appear/disappear when content is added/removed</li>
+            </ul>
+            <p>Try the examples above to see these features in action!</p>
+          </footer>
+        </main>
+      </div>
+    </div>
+
+    <script type="module">
+      import '../src/ck-flip-card.js';
+
+      // Helpers
+      const $ = (s) => document.querySelector(s);
+      const $$ = (s) => Array.from(document.querySelectorAll(s));
+
+      // Global controls
+      const inputs = { bg: $('#bg'), border: $('#border'), radius: $('#radius'), elevation: $('#elevation') };
+      const applyGlobals = () => {
+        const vars = {
+          '--bg': inputs.bg.value,
+          '--border-color': inputs.border.value,
+          '--border-radius': inputs.radius.value + 'px',
+          '--elevation': inputs.elevation.value
+        };
+        // apply to root
+        Object.entries(vars).forEach(([k,v]) => document.documentElement.style.setProperty(k, v));
+        // also apply to each ck-flip-card host to ensure visible update even if some environments don't inherit into shadow DOM
+        document.querySelectorAll('ck-flip-card').forEach(el => {
+          Object.entries(vars).forEach(([k,v]) => el.style.setProperty(k, v));
+        });
+      };
+
+      // Theme presets
+      const THEMES = {
+        default: {
+          '--bg': '#ffffff',
+          '--border-color': '#d0d7de',
+          '--border-radius': '10px',
+          '--elevation': '0 4px 8px rgba(0,0,0,0.08)',
+          '--page-bg': '#f5f7fa',
+          '--page-text': '#111',
+          '--accent': '#0d6efd'
+        },
+        dark: {
+          '--bg': '#16181b',
+          '--border-color': '#2a2f36',
+          '--border-radius': '10px',
+          '--elevation': '0 8px 20px rgba(0,0,0,0.6)',
+          '--page-bg': '#0f1113',
+          '--page-text': '#e6eef5',
+          '--accent': '#5b9bff'
+        },
+        forest: {
+          '--bg': '#12221a',
+          '--border-color': '#2a3d32',
+          '--border-radius': '10px',
+          '--elevation': '0 8px 20px rgba(0,0,0,0.5)',
+          '--page-bg': '#0f1b16',
+          '--page-text': '#e2f5ea',
+          '--accent': '#58c281'
+        },
+        sunset: {
+          '--bg': '#2b1414',
+          '--border-color': '#5a2c2c',
+          '--border-radius': '10px',
+          '--elevation': '0 8px 20px rgba(0,0,0,0.55)',
+          '--page-bg': '#2b1b19',
+          '--page-text': '#ffe8d6',
+          '--accent': '#ff8c42'
+        }
+      };
+
+      const applyTheme = (name) => {
+        const map = THEMES[name] || THEMES.default;
+        Object.entries(map).forEach(([k,v]) => {
+          document.documentElement.style.setProperty(k, v);
+          document.querySelectorAll('ck-flip-card').forEach(el => el.style.setProperty(k, v));
+        });
+  // sync inputs (only those present in the UI)
+  if (map['--bg']) inputs.bg.value = map['--bg'];
+  if (map['--border-color']) inputs.border.value = map['--border-color'];
+  if (map['--border-radius']) inputs.radius.value = parseInt(map['--border-radius'], 10) || inputs.radius.value;
+  if (map['--elevation']) inputs.elevation.value = map['--elevation'];
+  // also set root page vars so the page updates
+  if (map['--page-bg']) document.documentElement.style.setProperty('--page-bg', map['--page-bg']);
+  if (map['--page-text']) document.documentElement.style.setProperty('--page-text', map['--page-text']);
+  if (map['--accent']) document.documentElement.style.setProperty('--accent', map['--accent']);
+      };
+
+      // theme buttons
+      document.querySelectorAll('[data-theme]').forEach(btn => {
+        btn.addEventListener('click', () => applyTheme(btn.dataset.theme));
+      });
+      // (Reset Theme button removed) 
+      Object.values(inputs).forEach(inp => inp.addEventListener('input', applyGlobals));
+
+      $('#reset-global').addEventListener('click', () => {
+        ['--bg','--border-color','--border-radius','--elevation'].forEach(k => {
+          document.documentElement.style.removeProperty(k);
+          document.querySelectorAll('ck-flip-card').forEach(el => el.style.removeProperty(k));
+        });
+        // restore inputs to defaults
+        inputs.bg.value = '#ffffff';
+        inputs.border.value = '#d0d7de';
+        inputs.radius.value = 10;
+        inputs.elevation.value = '0 4px 8px rgba(0,0,0,0.08)';
+        applyGlobals();
+      });
+
+      // Per-card overrides
+      $('#apply-card').addEventListener('click', () => {
+        const id = $('#target').value;
+        const v = $('#card-radius').value + 'px';
+        const el = document.getElementById(id);
+        if (el) el.style.setProperty('--border-radius', v);
+      });
+      $('#reset-card').addEventListener('click', () => {
+        const id = $('#target').value;
+        const el = document.getElementById(id);
+        if (el) el.style.removeProperty('--border-radius');
+      });
+
+      // Wire card actions (buttons use data-action/data-target)
+      $$('.actions button[data-action]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = document.getElementById(btn.dataset.target);
+          const action = btn.dataset.action;
+          if (!target) return;
+          if (action === 'toggle') target.rotate && target.rotate('demo');
+          if (action === 'front') target.showFront && target.showFront();
+          if (action === 'back') target.showBack && target.showBack();
+        });
+      });
+
+      // Extra controls
+      $('#auto-equalize').addEventListener('click', () => document.getElementById('card-auto').equalizeCardHeights());
+      $('#vert-clickable').addEventListener('change', (e) => {
+        const el = document.getElementById('card-vertical');
+        if (e.target.checked) el.setAttribute('clickable', ''); else el.removeAttribute('clickable');
+      });
+
+      // Reset all auto-heights
+      $('#equalize-all').addEventListener('click', () => {
+        ['card-basic','card-vertical','card-auto'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el && el.equalizeCardHeights) el.equalizeCardHeights();
+        });
+      });
+
+      // Speed control
+      $('#speed-select').addEventListener('change', (e) => {
+        const speedCard = document.getElementById('card-speed');
+        if (speedCard) {
+          speedCard.rotationSpeed = e.target.value;
+        }
+      });
+
+      // Custom header height controls
+      const headerHeightCard = document.getElementById('card-header-height');
+      const shrinkBtn = document.getElementById('shrink-header');
+      const resetHeaderBtn = document.getElementById('reset-header');
+      if (headerHeightCard && shrinkBtn && resetHeaderBtn) {
+        shrinkBtn.addEventListener('click', () => {
+          headerHeightCard.style.setProperty('--header-height', '48px');
+        });
+        resetHeaderBtn.addEventListener('click', () => {
+          headerHeightCard.style.setProperty('--header-height', '72px');
+        });
+      }
+
+      // Custom front-actions flip button
+      window.addEventListener('DOMContentLoaded', () => {
+        const customFlipBtn = document.getElementById('custom-flip-btn');
+        if (customFlipBtn) {
+          customFlipBtn.addEventListener('click', () => {
+            const card = document.getElementById('card-front-actions');
+            if (card && card.rotate) card.rotate('custom-front-actions');
+          });
+        }
+      });
+
+      // Conditional border controls
+      let frontTitleElement = null;
+      let backTitleElement = null;
+
+      $('#add-front-title').addEventListener('click', () => {
+        const card = document.getElementById('card-conditional');
+        if (!frontTitleElement) {
+          frontTitleElement = document.createElement('h3');
+          frontTitleElement.textContent = 'Dynamic Front Title';
+          frontTitleElement.slot = 'front-title';
+          frontTitleElement.style.margin = '0';
+          card.appendChild(frontTitleElement);
+        }
+      });
+
+      $('#remove-front-title').addEventListener('click', () => {
+        if (frontTitleElement) {
+          frontTitleElement.remove();
+          frontTitleElement = null;
+        }
+      });
+
+      $('#add-back-title').addEventListener('click', () => {
+        const card = document.getElementById('card-conditional');
+        if (!backTitleElement) {
+          backTitleElement = document.createElement('h3');
+          backTitleElement.textContent = 'Dynamic Back Title';
+          backTitleElement.slot = 'back-title';
+          backTitleElement.style.margin = '0';
+          card.appendChild(backTitleElement);
+        }
+      });
+
+      $('#remove-back-title').addEventListener('click', () => {
+        if (backTitleElement) {
+          backTitleElement.remove();
+          backTitleElement = null;
+        }
+      });
+
+      // Independent side border controls
+      let independentBackTitle = null;
+
+      $('#toggle-independent-back').addEventListener('click', () => {
+        const card = document.getElementById('card-independent');
+        if (independentBackTitle) {
+          independentBackTitle.remove();
+          independentBackTitle = null;
+        } else {
+          independentBackTitle = document.createElement('h3');
+          independentBackTitle.textContent = 'Back Has Title Too';
+          independentBackTitle.slot = 'back-title';
+          independentBackTitle.style.margin = '0';
+          card.appendChild(independentBackTitle);
+        }
+      });
+
+      // Placeholder inspection
+      $('#inspect-placeholders').addEventListener('click', () => {
+        const card = document.getElementById('card-placeholder');
+        const frontHeader = card.shadowRoot.querySelector('.side.front .header');
+        const backHeader = card.shadowRoot.querySelector('.side.back .header');
+        
+        const frontPlaceholder = frontHeader.querySelector('.title-placeholder');
+        const backPlaceholder = backHeader.querySelector('.title-placeholder');
+        
+        // Temporarily highlight the placeholders
+        frontPlaceholder.style.background = 'rgba(255, 0, 0, 0.2)';
+        frontPlaceholder.style.border = '1px dashed red';
+        backPlaceholder.style.background = 'rgba(255, 0, 0, 0.2)';
+        backPlaceholder.style.border = '1px dashed red';
+        
+        // Remove highlighting after 2 seconds
+        setTimeout(() => {
+          frontPlaceholder.style.background = '';
+          frontPlaceholder.style.border = '';
+          backPlaceholder.style.background = '';
+          backPlaceholder.style.border = '';
+        }, 2000);
+        
+        alert('Placeholder divs are now highlighted in red for 2 seconds. These maintain the grid structure when no title content is present.');
+      });
+
+      // Grid layout controls
+      $('#reverse-grid').addEventListener('click', () => {
+        const card = document.getElementById('card-grid');
+        const frontHeader = card.shadowRoot.querySelector('.side.front .header');
+        const backHeader = card.shadowRoot.querySelector('.side.back .header');
+        
+        // Apply reversed grid layout
+        frontHeader.style.gridTemplateAreas = '"actions title"';
+        frontHeader.style.gridTemplateColumns = 'auto 1fr';
+        backHeader.style.gridTemplateAreas = '"actions title"';
+        backHeader.style.gridTemplateColumns = 'auto 1fr';
+      });
+
+      $('#reset-grid').addEventListener('click', () => {
+        const card = document.getElementById('card-grid');
+        const frontHeader = card.shadowRoot.querySelector('.side.front .header');
+        const backHeader = card.shadowRoot.querySelector('.side.back .header');
+        
+        // Reset to default grid layout
+        frontHeader.style.gridTemplateAreas = '';
+        frontHeader.style.gridTemplateColumns = '';
+        backHeader.style.gridTemplateAreas = '';
+        backHeader.style.gridTemplateColumns = '';
+      });
+
+      // Complex title controls
+      let originalFrontTitle = null;
+      let originalBackTitle = null;
+
+      $('#simplify-titles').addEventListener('click', () => {
+        const card = document.getElementById('card-complex');
+        const frontTitle = card.querySelector('[slot="front-title"]');
+        const backTitle = card.querySelector('[slot="back-title"]');
+        
+        if (frontTitle && !originalFrontTitle) {
+          originalFrontTitle = frontTitle.cloneNode(true);
+          frontTitle.innerHTML = 'Simple Front';
+        }
+        
+        if (backTitle && !originalBackTitle) {
+          originalBackTitle = backTitle.cloneNode(true);
+          backTitle.innerHTML = 'Simple Back';
+        }
+      });
+
+      $('#restore-complex').addEventListener('click', () => {
+        const card = document.getElementById('card-complex');
+        const frontTitle = card.querySelector('[slot="front-title"]');
+        const backTitle = card.querySelector('[slot="back-title"]');
+        
+        if (frontTitle && originalFrontTitle) {
+          frontTitle.innerHTML = originalFrontTitle.innerHTML;
+        }
+        
+        if (backTitle && originalBackTitle) {
+          backTitle.innerHTML = originalBackTitle.innerHTML;
+        }
+      });
+
+      // Init values
+      applyGlobals();
+    </script>
+  </body>
+</html>

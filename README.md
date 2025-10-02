@@ -30,7 +30,7 @@ npm install @colmkenna/ck-webcomponents
 ### Via CDN (if published to a CDN)
 
 ```html
-<script src="https://unpkg.com/@colmkenna/ck-webcomponents@latest/dist/hello-world/hello-world.min.js"></script>
+<script src="https://unpkg.com/@colmkenna/ck-webcomponents@latest/dist/ck-flip-card/ck-flip-card.min.js"></script>
 ```
 
 Then import in your JavaScript:
@@ -42,41 +42,24 @@ import '@colmkenna/ck-webcomponents';
 Or import specific components:
 
 ```javascript
-import { HelloWorld } from '@colmkenna/ck-webcomponents';
+import { CkFlipCard } from '@colmkenna/ck-webcomponents';
 ```
 
 ## 🧩 Components
 
-### HelloWorld Component
+### CK Flip Card Component
 
-A simple greeting component with customizable name and color.
+A flexible flip card component useful for showing two faces (front/back) with configurable orientation, size, and flip triggers.
 
 ```html
 <!-- Basic usage -->
-<hello-world></hello-world>
+<ck-flip-card></ck-flip-card>
 
-<!-- With custom name -->
-<hello-world name="Developer"></hello-world>
+<!-- With clickable surface -->
+<ck-flip-card clickable></ck-flip-card>
 
-<!-- With custom name and color -->
-<hello-world name="Developer" color="#ff6b6b"></hello-world>
-```
-
-#### Attributes
-
-| Attribute | Type   | Default | Description                    |
-|-----------|--------|---------|--------------------------------|
-| `name`    | string | "World" | The name to display in the greeting |
-| `color`   | string | "#333"  | Text color for the message     |
-
-#### Properties
-
-The component also supports JavaScript property access:
-
-```javascript
-const helloWorld = document.querySelector('hello-world');
-helloWorld.name = 'New Name';
-helloWorld.color = '#blue';
+<!-- With orientation -->
+<ck-flip-card orientation="vertical"></ck-flip-card>
 ```
 
 ## 🛠️ Development
@@ -296,7 +279,7 @@ After installing, you can use the components in your HTML:
     </script>
 </head>
 <body>
-    <hello-world name="GitHub Packages"></hello-world>
+  <ck-flip-card></ck-flip-card>
 </body>
 </html>
 ```
