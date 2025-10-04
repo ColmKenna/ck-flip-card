@@ -5,9 +5,7 @@ yarn-debug.log*
 yarn-error.log*
 
 # Build outputs
-dist/*.js
-dist/*.js.map
-dist/*.d.ts
+dist/
 # Keep the demo HTML file
 !dist/index.html
 
