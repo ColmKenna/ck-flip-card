@@ -1,4 +1,5 @@
 import js from '@eslint/js';
+import globals from 'globals';
 import typescript from '@typescript-eslint/eslint-plugin';
 import typescriptParser from '@typescript-eslint/parser';
 import jest from 'eslint-plugin-jest';
@@ -14,34 +15,15 @@ export default [
       parserOptions: {
         ecmaVersion: 'latest',
         sourceType: 'module',
-        // Don't use project for test files to avoid TypeScript project issues
+        // Use a dedicated tsconfig for ESLint so parser can resolve DOM types
+        project: './tsconfig.eslint.json',
       },
       globals: {
-        window: 'readonly',
-        document: 'readonly',
-        HTMLElement: 'readonly',
-        customElements: 'readonly',
-        jest: 'readonly',
-        describe: 'readonly',
-        test: 'readonly',
-        it: 'readonly',
-        expect: 'readonly',
-        beforeAll: 'readonly',
-        beforeEach: 'readonly',
-        afterAll: 'readonly',
-        afterEach: 'readonly',
-        // Additional globals used in tests
-        global: 'readonly',
-        Element: 'readonly',
-        Event: 'readonly',
-        MouseEvent: 'readonly',
-        KeyboardEvent: 'readonly',
-        Node: 'readonly',
-        HTMLSlotElement: 'readonly',
-        ShadowRoot: 'readonly',
-        EventListener: 'readonly',
-        console: 'readonly',
+        ...globals.browser, // window, document, HTMLElement, HTMLButtonElement, etc.
+        ...globals.jest, // describe, it, expect, etc.
+        ...globals.node, // Node stuff used in tests
       },
+
     },
     plugins: {
       '@typescript-eslint': typescript,

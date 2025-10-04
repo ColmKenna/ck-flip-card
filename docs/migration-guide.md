@@ -14,7 +14,70 @@
 | Manual height sync | `auto-height` attribute + built-in equalization |
 
 ## Handling Custom Action Buttons
-If you previously used different toggle controls, provide your own in `front-actions` / `back-actions` slots and invoke `this.getRootNode().host.rotate('custom-button')` from within the slotted element's handler.
+
+### Automatic Button Handling (New Feature)
+Custom buttons in action slots now automatically trigger flips without additional JavaScript:
+
+```html
+<ck-flip-card>
+  <div slot="front-actions">
+    <button>Custom Flip</button> <!-- Automatically works -->
+  </div>
+</ck-flip-card>
+```
+
+### Data-Flip-Trigger Attribute (New Feature)
+Use the `data-flip-trigger` attribute for declarative flip buttons anywhere:
+
+```html
+<ck-flip-card id="my-card">
+  <div slot="front">
+    <button data-flip-trigger>Flip to Back</button>
+  </div>
+</ck-flip-card>
+
+<!-- External button -->
+<button data-flip-trigger>External Flip</button>
+```
+
+### Manual Event Handling (Legacy Support)
+For complex scenarios, manually wire buttons:
+
+```html
+<button id="custom-btn">Custom Flip</button>
+<script>
+document.getElementById('custom-btn').addEventListener('click', () => {
+  document.querySelector('ck-flip-card').rotate('button');
+});
+</script>
+```
+
+### Migration from Legacy Custom Buttons
+Legacy approach:
+```js
+// Old way - manual event handling required
+customButton.addEventListener('click', () => {
+  card.classList.toggle('is-flipped');
+});
+```
+
+New approach (choose one):
+```html
+<!-- Option 1: Automatic (place in action slot) -->
+<div slot="front-actions">
+  <button>Custom Flip</button>
+</div>
+
+<!-- Option 2: Declarative -->
+<button data-flip-trigger>Custom Flip</button>
+
+<!-- Option 3: Manual (for complex logic) -->
+<script>
+customButton.addEventListener('click', () => {
+  card.rotate('button');
+});
+</script>
+```
 
 ## Theming Migration
 1. Remove hard-coded colors; define shared tokens at `:root`.

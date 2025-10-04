@@ -17,6 +17,11 @@ Provide an accessible, themeable, animated ck flip card container that reveals a
 | FR-9 | Component SHALL use CSS Grid with named areas (`title`, `actions`) for header layout. |
 | FR-10 | Component SHALL use fixed-width actions area (80px) for consistent button spacing. |
 | FR-11 | Component SHALL maintain grid structure with placeholder divs when title slots are empty. |
+| FR-12 | Component SHALL automatically trigger flip when buttons in action slots are clicked. |
+| FR-13 | Component SHALL trigger flip when buttons with `data-flip-trigger` attribute are clicked. |
+| FR-14 | Component SHALL prevent event bubbling for custom button clicks to avoid double-triggering. |
+| FR-15 | Component SHALL dispatch `flip-card-change` events with `source: 'button'` for custom button flips. |
+| FR-16 | Component SHALL gracefully handle `data-flip-trigger` buttons when no flip card is found. |
 
 ## 3. Non-Functional Requirements
 | ID | Requirement |
@@ -47,10 +52,23 @@ External CSS custom properties consumed, internal fallbacks ensure readability.
 ## 9. Security
 No dynamic HTML mutation from untrusted sources.
 
-## 10. Error Handling
-Invalid orientation auto-corrected; other attributes silently ignored if invalid.
+## 10. Custom Button Flip Functionality
+| Feature | Specification |
+|---------|---------------|
+| Action Slot Buttons | Any `<button>` element in `front-actions` or `back-actions` slots SHALL automatically trigger flip |
+| Data-Flip-Trigger | Buttons with `data-flip-trigger` attribute SHALL trigger flip on nearest `ck-flip-card` |
+| Event Propagation | Custom button clicks SHALL stop event propagation to prevent double-triggering |
+| Event Source | Custom button flips SHALL dispatch events with `source: 'button'` |
+| Error Handling | Missing flip card for `data-flip-trigger` buttons SHALL be ignored without errors |
+| Multiple Buttons | Multiple custom buttons in same action slot SHALL all function independently |
+| Mixed Buttons | Custom buttons SHALL work alongside default toggle buttons |
 
-## 11. Out of Scope
+## 11. Error Handling
+Invalid orientation auto-corrected; other attributes silently ignored if invalid. Custom button functionality gracefully handles missing flip cards and invalid button configurations.
+
+## 12. Out of Scope
 - Nested flip sequencing animations.
 - Built-in theming palettes.
+- Complex button targeting (e.g., `data-flip-target` for specific card selection).
+- Custom button styling or theming beyond CSS custom properties.
 

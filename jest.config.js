@@ -22,7 +22,7 @@ export default {
     '!src/**/*.d.ts',
     '!src/index.ts'
   ],
-  setupFilesAfterEnv: ['<rootDir>/jest.setup.js'],
+  setupFilesAfterEnv: ['<rootDir>/jest.setup.js','<rootDir>/tests/setup.js'],
   testPathIgnorePatterns: [
     '/node_modules/',
     '/dist/'

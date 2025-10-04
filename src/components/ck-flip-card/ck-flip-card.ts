@@ -287,6 +287,12 @@ export class CkFlipCard extends HTMLElement {
     // Set up slot observers for dynamic header border management
     this.#setupSlotObservers();
 
+    // Set up action slot event listeners for custom buttons
+    this.#setupActionSlotListeners();
+
+    // Set up global data-flip-trigger handler
+    this.#setupGlobalFlipTriggerHandler();
+
     // Initialize header border states
     this.#updateHeaderBorderState('front');
     this.#updateHeaderBorderState('back');
@@ -592,6 +598,92 @@ export class CkFlipCard extends HTMLElement {
         backTitleSlot.removeEventListener('slotchange', onBackSlotChange)
       );
     }
+  }
+
+  /**
+   * Sets up event listeners on action slots to handle clicks from custom buttons
+   */
+  #setupActionSlotListeners(): void {
+    const frontActionsSlot = this.#root.querySelector(
+      'slot[name="front-actions"]'
+    );
+    const backActionsSlot = this.#root.querySelector(
+      'slot[name="back-actions"]'
+    );
+
+    if (frontActionsSlot) {
+      const onFrontActionClick = (e: Event) => this.#handleActionSlotClick(e);
+      frontActionsSlot.addEventListener('click', onFrontActionClick);
+      this.#cleanup.push(() =>
+        frontActionsSlot.removeEventListener('click', onFrontActionClick)
+      );
+    }
+
+    if (backActionsSlot) {
+      const onBackActionClick = (e: Event) => this.#handleActionSlotClick(e);
+      backActionsSlot.addEventListener('click', onBackActionClick);
+      this.#cleanup.push(() =>
+        backActionsSlot.removeEventListener('click', onBackActionClick)
+      );
+    }
+  }
+
+  /**
+   * Handles click events from buttons within action slots
+   * @param {Event} event - The click event
+   */
+  #handleActionSlotClick(event: Event): void {
+    const target = event.target as Element;
+
+    // Only handle button elements (ignore other elements even with data-flip-trigger)
+    const isButton = target.tagName === 'BUTTON';
+
+    if (isButton) {
+      // Stop propagation to prevent double-triggering with existing card click handlers
+      event.stopPropagation();
+
+      // Trigger the flip with 'button' source to match existing behavior
+      this.rotate('button');
+    }
+  }
+
+  /**
+   * Sets up global event listener for data-flip-trigger buttons outside the component
+   */
+  #setupGlobalFlipTriggerHandler(): void {
+    const onGlobalClick = (event: Event) => {
+      const target = event.target as Element;
+
+      // Only handle button elements with data-flip-trigger attribute
+      if (
+        target.tagName === 'BUTTON' &&
+        target.hasAttribute('data-flip-trigger')
+      ) {
+        // First try to find the nearest ck-flip-card parent
+        let flipCard = target.closest('ck-flip-card') as CkFlipCard;
+
+        // If no parent found, look for sibling ck-flip-card elements
+        if (!flipCard && target.parentElement) {
+          flipCard = target.parentElement.querySelector(
+            'ck-flip-card'
+          ) as CkFlipCard;
+        }
+
+        if (flipCard) {
+          // Stop propagation to prevent double-triggering
+          event.stopPropagation();
+
+          // Trigger the flip on the found card
+          flipCard.rotate('button');
+        }
+        // If no card found, do nothing (graceful handling)
+      }
+    };
+
+    document.addEventListener('click', onGlobalClick);
+    this.#cleanup.push(() =>
+      document.removeEventListener('click', onGlobalClick)
+    );
   }
 }
 

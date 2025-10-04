@@ -1,35 +1,38 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CK Flip Card Web Component Examples</title>
-  <script type="module" src="../dist/ck-flip-card/ck-flip-card.esm.js"></script>
-  <style>
-    /* Global Styles & Themes */
-    :root {
-      --bg-page: #f0f2f5;
-      --text-color: #1c1e21;
-      --card-bg: #ffffff;
-      --card-border-color: #dcdfe6;
-      --card-shadow: 0 4px 8px rgba(0,0,0,0.1);
-      --button-bg: #e4e6eb;
-      --button-text: #050505;
-      --link-color: #0866ff;
-    }
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CK Flip Card Web Component Examples</title>
+    <script
+      type="module"
+      src="../dist/ck-flip-card/ck-flip-card.esm.js"
+    ></script>
+    <style>
+      /* Global Styles & Themes */
+      :root {
+        --bg-page: #f0f2f5;
+        --text-color: #1c1e21;
+        --card-bg: #ffffff;
+        --card-border-color: #dcdfe6;
+        --card-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        --button-bg: #e4e6eb;
+        --button-text: #050505;
+        --link-color: #0866ff;
+      }
 
-    body[data-theme="dark"] {
-      --bg-page: #18191a;
-      --text-color: #e4e6eb;
-      --card-bg: #242526;
-      --card-border-color: #3a3b3c;
-      --card-shadow: 0 4px 8px rgba(0,0,0,0.3);
-      --button-bg: #3a3b3c;
-      --button-text: #e4e6eb;
-      --link-color: #4599ff;
-    }
-    
-    body[data-theme="contrast"] {
+      body[data-theme='dark'] {
+        --bg-page: #18191a;
+        --text-color: #e4e6eb;
+        --card-bg: #242526;
+        --card-border-color: #3a3b3c;
+        --card-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        --button-bg: #3a3b3c;
+        --button-text: #e4e6eb;
+        --link-color: #4599ff;
+      }
+
+      body[data-theme='contrast'] {
         --bg-page: #000000;
         --text-color: #ffffff;
         --card-bg: #101010;
@@ -38,69 +41,74 @@
         --button-bg: #ffffff;
         --button-text: #000000;
         --link-color: #ffff00;
-    }
+      }
 
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg-page);
-      color: var(--text-color);
-      margin: 0;
-      padding: 2rem;
-      transition: background-color 0.3s, color 0.3s;
-    }
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica,
+          Arial, sans-serif;
+        background-color: var(--bg-page);
+        color: var(--text-color);
+        margin: 0;
+        padding: 2rem;
+        transition:
+          background-color 0.3s,
+          color 0.3s;
+      }
 
-    h1, h2 {
-      border-bottom: 1px solid var(--card-border-color);
-      padding-bottom: 0.5rem;
-      margin-bottom: 1rem;
-    }
-    
-    main {
-      max-width: 1200px;
-      margin: 0 auto;
-    }
+      h1,
+      h2 {
+        border-bottom: 1px solid var(--card-border-color);
+        padding-bottom: 0.5rem;
+        margin-bottom: 1rem;
+      }
 
-    .theme-switcher {
-      position: fixed;
-      top: 1rem;
-      right: 1rem;
-      padding: 0.5rem;
-      background: var(--card-bg);
-      border: 1px solid var(--card-border-color);
-      border-radius: 8px;
-      box-shadow: var(--card-shadow);
-      z-index: 1000;
-    }
-    
-    .theme-switcher label {
+      main {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .theme-switcher {
+        position: fixed;
+        top: 1rem;
+        right: 1rem;
+        padding: 0.5rem;
+        background: var(--card-bg);
+        border: 1px solid var(--card-border-color);
+        border-radius: 8px;
+        box-shadow: var(--card-shadow);
+        z-index: 1000;
+      }
+
+      .theme-switcher label {
         margin-right: 0.5rem;
-    }
+      }
 
-    .example-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 2rem;
-    }
-    
-    .example-container {
+      .example-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 2rem;
+      }
+
+      .example-container {
         border: 1px solid var(--card-border-color);
         border-radius: 8px;
         padding: 1rem;
         background: var(--card-bg);
-    }
+      }
 
-    .example-container h3 {
+      .example-container h3 {
         margin-top: 0;
-    }
-    
-    .controls {
+      }
+
+      .controls {
         margin-top: 1rem;
         display: flex;
         gap: 0.5rem;
         flex-wrap: wrap;
-    }
-    
-    .controls button {
+      }
+
+      .controls button {
         font-family: inherit;
         background: var(--button-bg);
         color: var(--button-text);
@@ -108,9 +116,9 @@
         border-radius: 6px;
         padding: 0.5rem 1rem;
         cursor: pointer;
-    }
-    
-    #event-log {
+      }
+
+      #event-log {
         margin-top: 1rem;
         padding: 0.5rem;
         border: 1px dashed var(--card-border-color);
@@ -118,188 +126,205 @@
         font-size: 0.9rem;
         max-height: 100px;
         overflow-y: auto;
-    }
+      }
 
-    /* Card Theming */
-    ck-flip-card {
-      --bg: var(--card-bg);
-      --border-color: var(--card-border-color);
-      --elevation: var(--card-shadow);
-      --page-text: var(--text-color);
-      --border-radius: 8px;
-    }
-    
-    ck-flip-card img {
+      /* Card Theming */
+      ck-flip-card {
+        --bg: var(--card-bg);
+        --border-color: var(--card-border-color);
+        --elevation: var(--card-shadow);
+        --page-text: var(--text-color);
+        --border-radius: 8px;
+      }
+
+      ck-flip-card img {
         max-width: 100%;
         height: auto;
         border-radius: 4px;
-    }
-    
-    ck-flip-card ul {
+      }
+
+      ck-flip-card ul {
         padding-left: 1.5rem;
-    }
-  </style>
-</head>
-<body>
+      }
+    </style>
+  </head>
+  <body>
+    <div class="theme-switcher">
+      <label for="theme-select">Theme:</label>
+      <select id="theme-select">
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="contrast">High Contrast</option>
+      </select>
+    </div>
 
-  <div class="theme-switcher">
-    <label for="theme-select">Theme:</label>
-    <select id="theme-select">
-      <option value="light">Light</option>
-      <option value="dark">Dark</option>
-      <option value="contrast">High Contrast</option>
-    </select>
-  </div>
+    <main>
+      <h1>CK Flip Card Examples</h1>
+      <p>
+        A comprehensive suite of examples for the
+        <code>&lt;ck-flip-card&gt;</code> web component.
+      </p>
 
-  <main>
-    <h1>CK Flip Card Examples</h1>
-    <p>A comprehensive suite of examples for the <code>&lt;ck-flip-card&gt;</code> web component.</p>
+      <div class="example-grid">
+        <!-- Example 1: Basic Usage -->
+        <div class="example-container">
+          <h3>Basic Usage</h3>
+          <ck-flip-card>
+            <div slot="front">Front Side</div>
+            <div slot="back">Back Side</div>
+          </ck-flip-card>
+        </div>
 
-    <div class="example-grid">
+        <!-- Example 2: Vertical Flip -->
+        <div class="example-container">
+          <h3>Vertical Flip</h3>
+          <ck-flip-card orientation="vertical">
+            <div slot="front">I flip vertically.</div>
+            <div slot="back">See?</div>
+          </ck-flip-card>
+        </div>
 
-      <!-- Example 1: Basic Usage -->
-      <div class="example-container">
-        <h3>Basic Usage</h3>
-        <ck-flip-card>
-          <div slot="front">Front Side</div>
-          <div slot="back">Back Side</div>
-        </ck-flip-card>
-      </div>
+        <!-- Example 3: Clickable Card -->
+        <div class="example-container">
+          <h3>Clickable Card</h3>
+          <ck-flip-card clickable>
+            <div slot="front">Click anywhere on me to flip.</div>
+            <div slot="back">You clicked!</div>
+          </ck-flip-card>
+        </div>
 
-      <!-- Example 2: Vertical Flip -->
-      <div class="example-container">
-        <h3>Vertical Flip</h3>
-        <ck-flip-card orientation="vertical">
-          <div slot="front">I flip vertically.</div>
-          <div slot="back">See?</div>
-        </ck-flip-card>
-      </div>
+        <!-- Example 4: Auto Height -->
+        <div class="example-container">
+          <h3>Auto Height</h3>
+          <ck-flip-card auto-height clickable>
+            <div slot="front">This side has a small amount of content.</div>
+            <div slot="back">
+              This side has much more content to demonstrate the auto-height
+              feature. The card should resize to fit this content without
+              cutting anything off.
+              <br /><br />
+              Pretty neat, huh?
+            </div>
+          </ck-flip-card>
+        </div>
 
-      <!-- Example 3: Clickable Card -->
-      <div class="example-container">
-        <h3>Clickable Card</h3>
-        <ck-flip-card clickable>
-          <div slot="front">Click anywhere on me to flip.</div>
-          <div slot="back">You clicked!</div>
-        </ck-flip-card>
-      </div>
+        <!-- Example 5: Custom Dimensions -->
+        <div class="example-container">
+          <h3>Custom Dimensions & Speed</h3>
+          <ck-flip-card
+            width="100%"
+            height="200px"
+            rotation-speed="1.2s"
+            clickable
+          >
+            <div slot="front">I'm wider, shorter, and slower.</div>
+            <div slot="back">A very deliberate flip.</div>
+          </ck-flip-card>
+        </div>
 
-      <!-- Example 4: Auto Height -->
-      <div class="example-container">
-        <h3>Auto Height</h3>
-        <ck-flip-card auto-height clickable>
-          <div slot="front">
-            This side has a small amount of content.
-          </div>
-          <div slot="back">
-            This side has much more content to demonstrate the auto-height feature. The card should resize to fit this content without cutting anything off.
-            <br><br>
-            Pretty neat, huh?
-          </div>
-        </ck-flip-card>
-      </div>
-      
-      <!-- Example 5: Custom Dimensions -->
-      <div class="example-container">
-        <h3>Custom Dimensions & Speed</h3>
-        <ck-flip-card width="100%" height="200px" rotation-speed="1.2s" clickable>
-          <div slot="front">I'm wider, shorter, and slower.</div>
-          <div slot="back">A very deliberate flip.</div>
-        </ck-flip-card>
-      </div>
+        <!-- Example 6: Slotted Titles & Actions -->
+        <div class="example-container">
+          <h3>Slotted Content</h3>
+          <ck-flip-card>
+            <h4 slot="front-title">Front Title</h4>
+            <div slot="front">Using named slots for titles and actions.</div>
+            <div slot="front-actions">
+              <button>Custom Flip</button>
+              <!-- <button id="custom-flip-btn" style="background:var(--accent);color:#fff;padding:4px 12px;border:none;border-radius:6px;cursor:pointer;">Flip (Custom)</button> -->
+            </div>
+            <h4 slot="back-title">Back Title</h4>
+            <div slot="back">The back has a title too.</div>
+          </ck-flip-card>
+        </div>
 
-      <!-- Example 6: Slotted Titles & Actions -->
-      <div class="example-container">
-        <h3>Slotted Content</h3>
-        <ck-flip-card>
-          <h4 slot="front-title">Front Title</h4>
-          <div slot="front">Using named slots for titles and actions.</div>
-          <button slot="front-actions" onclick="this.closest('ck-flip-card').rotate()">Custom Flip</button>
-          
-          <h4 slot="back-title">Back Title</h4>
-          <div slot="back">The back has a title too.</div>
-        </ck-flip-card>
-      </div>
-      
-      <!-- Example 7: Complex Content -->
-      <div class="example-container">
-        <h3>Complex Content</h3>
-        <ck-flip-card clickable auto-height>
+        <!-- Example 7: Complex Content -->
+        <div class="example-container">
+          <h3>Complex Content</h3>
+          <ck-flip-card clickable auto-height>
             <div slot="front">
-                <img src="https://picsum.photos/300/150?random=1" alt="Random placeholder image">
-                <p>This card has an image and text.</p>
+              <img
+                src="https://picsum.photos/300/150?random=1"
+                alt="Random placeholder image"
+              />
+              <p>This card has an image and text.</p>
             </div>
             <div slot="back">
-                <h4>Features:</h4>
-                <ul>
-                    <li>Auto-resizes</li>
-                    <li>Click to flip</li>
-                    <li>Contains lists</li>
-                </ul>
+              <h4>Features:</h4>
+              <ul>
+                <li>Auto-resizes</li>
+                <li>Click to flip</li>
+                <li>Contains lists</li>
+              </ul>
             </div>
-        </ck-flip-card>
-      </div>
+          </ck-flip-card>
+        </div>
 
-      <!-- Example 8: Individually Themed -->
-      <div class="example-container">
-        <h3>Individually Themed</h3>
-        <ck-flip-card clickable style="--bg: #e6f7ff; --border-color: #91d5ff; --border-radius: 20px; --elevation: 0 8px 16px rgba(0,0,0,0.2);">
+        <!-- Example 8: Individually Themed -->
+        <div class="example-container">
+          <h3>Individually Themed</h3>
+          <ck-flip-card
+            clickable
+            style="
+              --bg: #e6f7ff;
+              --border-color: #91d5ff;
+              --border-radius: 20px;
+              --elevation: 0 8px 16px rgba(0, 0, 0, 0.2);
+            "
+          >
             <div slot="front">I have my own style!</div>
             <div slot="back">Overrides the page theme.</div>
-        </ck-flip-card>
-      </div>
-
-      <!-- Example 9: JavaScript Control -->
-      <div class="example-container">
-        <h3>JavaScript Control</h3>
-        <ck-flip-card id="js-card">
-          <div slot="front">Control me with the buttons below.</div>
-          <div slot="back">You flipped me with JS!</div>
-        </ck-flip-card>
-        <div class="controls">
-          <button id="js-rotate">rotate()</button>
-          <button id="js-show-front">showFront()</button>
-          <button id="js-show-back">showBack()</button>
+          </ck-flip-card>
         </div>
-        <div id="event-log-container">
+
+        <!-- Example 9: JavaScript Control -->
+        <div class="example-container">
+          <h3>JavaScript Control</h3>
+          <ck-flip-card id="js-card">
+            <div slot="front">Control me with the buttons below.</div>
+            <div slot="back">You flipped me with JS!</div>
+          </ck-flip-card>
+          <div class="controls">
+            <button id="js-rotate">rotate()</button>
+            <button id="js-show-front">showFront()</button>
+            <button id="js-show-back">showBack()</button>
+          </div>
+          <div id="event-log-container">
             <strong>Event Log:</strong>
             <div id="event-log"></div>
+          </div>
         </div>
       </div>
+    </main>
 
-    </div>
-  </main>
+    <script>
+      // Theme Switcher Logic
+      const themeSelect = document.getElementById('theme-select');
+      themeSelect.addEventListener('change', e => {
+        document.body.dataset.theme = e.target.value;
+      });
 
-  <script>
-    // Theme Switcher Logic
-    const themeSelect = document.getElementById('theme-select');
-    themeSelect.addEventListener('change', (e) => {
-      document.body.dataset.theme = e.target.value;
-    });
+      // JavaScript Control Example Logic
+      const jsCard = document.getElementById('js-card');
+      const eventLog = document.getElementById('event-log');
 
-    // JavaScript Control Example Logic
-    const jsCard = document.getElementById('js-card');
-    const eventLog = document.getElementById('event-log');
+      document.getElementById('js-rotate').addEventListener('click', () => {
+        jsCard.rotate();
+      });
 
-    document.getElementById('js-rotate').addEventListener('click', () => {
-      jsCard.rotate();
-    });
+      document.getElementById('js-show-front').addEventListener('click', () => {
+        jsCard.showFront();
+      });
 
-    document.getElementById('js-show-front').addEventListener('click', () => {
-      jsCard.showFront();
-    });
+      document.getElementById('js-show-back').addEventListener('click', () => {
+        jsCard.showBack();
+      });
 
-    document.getElementById('js-show-back').addEventListener('click', () => {
-      jsCard.showBack();
-    });
-    
-    jsCard.addEventListener('flip-card-change', (e) => {
+      jsCard.addEventListener('flip-card-change', e => {
         const { flipped, source } = e.detail;
         const logEntry = document.createElement('div');
         logEntry.textContent = `Flipped: ${flipped}, Source: ${source} at ${new Date().toLocaleTimeString()}`;
         eventLog.prepend(logEntry);
-    });
-  </script>
-
-</body>
+      });
+    </script>
+  </body>
 </html>

@@ -101,8 +101,62 @@ const supportsConstructable = 'adoptedStyleSheets' in Document.prototype && 'rep
 3. `attributeChangedCallback` maintains attribute validity and updates ARIA state.
 4. `disconnectedCallback` cleans listeners/observers.
 
+## Custom Button Flip Functionality
+
+### Action Slot Event Delegation
+The component automatically handles clicks from buttons within action slots:
+
+```js
+#setupActionSlotListeners(): void {
+  const frontActionsSlot = this.#root.querySelector('slot[name="front-actions"]');
+  const backActionsSlot = this.#root.querySelector('slot[name="back-actions"]');
+  
+  // Event delegation on slots handles any button clicks
+  frontActionsSlot?.addEventListener('click', this.#handleActionSlotClick);
+  backActionsSlot?.addEventListener('click', this.#handleActionSlotClick);
+}
+
+#handleActionSlotClick(event: Event): void {
+  const target = event.target as Element;
+  
+  if (target.tagName === 'BUTTON') {
+    event.stopPropagation(); // Prevent double-triggering
+    this.rotate('button');
+  }
+}
+```
+
+### Global Data-Flip-Trigger Handler
+A global event listener handles `data-flip-trigger` buttons:
+
+```js
+#setupGlobalFlipTriggerHandler(): void {
+  const onGlobalClick = (event: Event) => {
+    const target = event.target as Element;
+    
+    if (target.tagName === 'BUTTON' && target.hasAttribute('data-flip-trigger')) {
+      // Find nearest ck-flip-card parent or sibling
+      let flipCard = target.closest('ck-flip-card') || 
+                     target.parentElement?.querySelector('ck-flip-card');
+      
+      if (flipCard) {
+        event.stopPropagation();
+        flipCard.rotate('button');
+      }
+    }
+  };
+  
+  document.addEventListener('click', onGlobalClick);
+}
+```
+
+### Event Propagation Control
+- **Action slot buttons**: Automatically prevent event bubbling to avoid double-triggering with card click handlers
+- **Data-flip-trigger buttons**: Stop propagation when flip card is found
+- **Graceful handling**: No errors when flip card is not found for external buttons
+
 ## Events
-`flip-card-change` is bubbled & composed enabling host-level delegation.
+`flip-card-change` is bubbled & composed enabling host-level delegation. Custom button flips dispatch events with `source: 'button'` for consistent tracking.
 
 ## Performance Optimizations
 - Single reflow for height equalization.
@@ -126,11 +180,29 @@ const supportsConstructable = 'adoptedStyleSheets' in Document.prototype && 'rep
 - Performance heuristic (batch create) test.
 - Accessibility test using axe-core (jsdom; partial coverage).
 
+## Custom Button Implementation Details
+
+### Button Detection Strategy
+- **Type checking**: Only `BUTTON` elements are handled (ignores other elements with `data-flip-trigger`)
+- **Event delegation**: Uses slot-level event listeners for better performance
+- **Graceful fallback**: Missing flip cards don't cause errors
+
+### Memory Management
+- All custom button event listeners are properly cleaned up in `disconnectedCallback`
+- Global document listener is removed when component is disconnected
+- No memory leaks from dynamic button handling
+
+### Performance Considerations
+- **Single global listener**: One document-level listener handles all `data-flip-trigger` buttons
+- **Event delegation**: Slot-level listeners avoid individual button listener management
+- **Early exit**: Quick type checks prevent unnecessary processing
+
 ## Limitations / Future Enhancements
 - Constructable Stylesheet adoption.
 - Add optional reduced-motion handling (prefers-reduced-motion to reduce transition duration).
 - Expose `flip-direction` for reverse animation.
 - Provide optional programmatic focus management between sides.
+- Consider adding `data-flip-target` attribute to specify which card to control for complex layouts.
 
 ## Extensibility Points
 - Additional named slots (e.g., footer) could be introduced.
